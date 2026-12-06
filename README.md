@@ -5,7 +5,7 @@
 <h1 align="center">Lee Dock</h1>
 
 <p align="center">
-  <b>A macOS-style Liquid Glass dock and the Lee app suite for Windows 11</b><br>
+  <b>A macOS-inspired dock with its own design, plus the Lee app suite for Windows 11</b><br>
   Lightweight · Instant to open · No background bloat
 </p>
 
@@ -20,21 +20,44 @@
 
 ## What is Lee Dock?
 
-Lee Dock turns the Windows desktop into one unified, macOS Tahoe-inspired environment: a refractive Liquid Glass dock, a top menu bar, Launchpad, Game Hub and a family of Lee apps that all share the same design.
+Lee Dock turns the Windows desktop into one unified environment: a frosted glass dock, a top menu bar, Launchpad, Game Hub and a family of Lee apps that all share the same design.
 
-Lee Dock is built with **C# / .NET 8 / WPF + the Windows API**, with no Electron. Every app in the suite shows its interface the moment you click it and loads the rest in the background, so everything feels fast and smooth.
+Lee Dock is **inspired by macOS, but it has its own design language**. It is not a "macOS skin for Windows": the layout ideas come from macOS, while the look, the icons and the behaviour are designed for Windows and for the way Lee apps work.
+
+Lee Dock is written in **Rust + the Windows API**, with no Electron. Every app in the suite shows its interface the moment you click it and loads the rest in the background, so everything feels fast and smooth.
 
 ## Key features
 
 | | |
 |---|---|
-| **Liquid Glass Dock** | Refractive glass like macOS Tahoe, pinned and running apps, web apps as separate items, multiple icon packs (Windows, Classic, Liquid, Liquid Dark, Liquid Clear) |
+| **Glass Dock** | Frosted glass drawn by Windows itself (DWM), Default and AURORA dock styles, pinned and running apps, several icon packs (G27, AURORA and more) |
 | **Top menu bar** | Replaces the Windows taskbar: menus of the active app, clock, virtual desktops with live previews, adapts its color to the app's title bar |
 | **Launchpad** | Opens and closes instantly, apps sorted by usage, automatic Windows and Lee Dock folders, drag and drop to create folders |
 | **Game Hub** | A full-screen gaming interface for controller or mouse, CPU/GPU/fan stats and fan modes |
-| **Screen recorder** | Records the refractive Dock too, GPU-accelerated encoding, keeps your PC free for other work |
+| **Screen recorder** | GPU-accelerated encoding, keeps your PC free for other work |
 | **Task Manager** | Processes, performance and startup apps |
 | **Cache manager** | Choose which drive holds the cache for Lee Dock and every Lee app, with weekly auto-cleanup |
+
+## Design notes
+
+### Why frosted glass instead of Liquid Glass?
+
+The first versions of Lee Dock had a refractive Liquid Glass effect, where the glass bends the light of the wallpaper behind it. We moved away from it on purpose:
+
+- On Windows, the system blur (DWM) is the only glass effect that every app, screen recorder and streaming tool understands. A refractive effect has to be rendered separately by the app itself.
+- That custom rendering conflicts with many screen recording and livestreaming apps: the Dock could disappear from recordings or show glitches.
+- Above all, it puts a constant load on the graphics card. On PCs without a dedicated GPU it becomes heavy and unstable.
+
+Lee Dock now uses the frosted glass built into Windows (DWM). It looks clean, it works with every recording and streaming app, and it stays light even on integrated graphics.
+
+### Memory: fast first, not "as little RAM as possible"
+
+Many projects try to keep RAM usage as low as possible at all times. Lee Dock takes a different approach:
+
+- **When your PC has plenty of free RAM**, Lee Dock keeps the parts you use most often ready in memory, so apps open, close and respond faster.
+- **When RAM gets tight**, it releases that memory again and hidden apps go into an efficiency mode, so other programs always come first.
+
+Free RAM that sits unused does not make a PC faster. Lee Dock uses it to make the things you do every day feel instant.
 
 ## The Lee app suite
 
