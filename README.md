@@ -5,38 +5,41 @@
 <h1 align="center">Lee Dock</h1>
 
 <p align="center">
-  <b>A macOS-inspired dock with its own design, plus the Lee app suite for Windows 11</b><br>
-  Lightweight · Instant to open · No background bloat
+  <b>Inspired by macOS, with a design of its own: a complete desktop shell and app suite for Windows 11</b><br>
+  Written in Rust · Instant to open · Light on CPU, GPU and battery
 </p>
 
 <p align="center">
-  <a href="https://github.com/Lee-Dock/Lee-Dock/releases/latest"><img alt="Download" src="https://img.shields.io/github/v/release/Lee-Dock/Lee-Dock?label=Download&color=2b5be0"></a>
+  <a href="https://leedock.net"><img alt="Download" src="https://img.shields.io/badge/Download-leedock.net-2b5be0"></a>
+  <img alt="Version" src="https://img.shields.io/badge/version-0.1.7-555">
   <img alt="Windows" src="https://img.shields.io/badge/Windows-10%202004%2B%20%7C%2011-0078D4">
   <img alt="x64" src="https://img.shields.io/badge/arch-x64-555">
-  <a href="https://leedock.net"><img alt="Website" src="https://img.shields.io/badge/web-leedock.net-6c5ce7"></a>
+  <img alt="Free" src="https://img.shields.io/badge/price-free-2ea043">
 </p>
+
+<p align="center"><img src="screenshots/01-desktop.jpg" alt="Lee Dock desktop" width="100%"></p>
+
+<p align="center"><b><a href="https://leedock.net">⬇ Download Lee Dock at leedock.net</a></b></p>
 
 ---
 
 ## What is Lee Dock?
 
-Lee Dock turns the Windows desktop into one unified environment: a frosted glass dock, a top menu bar, Launchpad, Game Hub and a family of Lee apps that all share the same design.
+Lee Dock turns the Windows desktop into one unified environment: a top bar with app menus, a frosted glass Dock, Launchpad, Control Center, desktop widgets, and a family of Lee apps that all share the same design: Lee Finder, Lee Browser, Lee Photo, the Studio apps, Docs / Sheets / Slides, Lee Connect, App Store and Lee App Toolkit.
 
-Lee Dock is **inspired by macOS, but it has its own design language**. It is not a "macOS skin for Windows": the layout ideas come from macOS, while the look, the icons and the behaviour are designed for Windows and for the way Lee apps work.
+Lee Dock is **inspired by macOS, but it has its own design language**. It is not a "macOS skin for Windows": the layout ideas come from macOS, while the look, the icons and the behaviour are designed for Windows.
 
-Lee Dock is written in **Rust + the Windows API**, with no Electron. Every app in the suite shows its interface the moment you click it and loads the rest in the background, so everything feels fast and smooth.
+Everything is written in **Rust + the Windows API**, with no Electron. Every app shows its interface the moment you click it and loads the rest in the background (a three-layer startup), so the whole system feels fast and smooth. The interface is available in 9 languages: English, Chinese, Hindi, Russian, Portuguese, Japanese, German, Indonesian and Vietnamese.
 
-## Key features
+## What's new in 0.1.7
 
-| | |
-|---|---|
-| **Glass Dock** | Frosted glass drawn by Windows itself (DWM), Default and AURORA dock styles, pinned and running apps, several icon packs (G27, AURORA and more) |
-| **Top menu bar** | Replaces the Windows taskbar: menus of the active app, clock, virtual desktops with live previews, adapts its color to the app's title bar |
-| **Launchpad** | Opens and closes instantly, apps sorted by usage, automatic Windows and Lee Dock folders, drag and drop to create folders |
-| **Game Hub** | A full-screen gaming interface for controller or mouse, CPU/GPU/fan stats and fan modes |
-| **Screen recorder** | GPU-accelerated encoding, keeps your PC free for other work |
-| **Task Manager** | Processes, performance and startup apps |
-| **Cache manager** | Choose which drive holds the cache for Lee Dock and every Lee app, with weekly auto-cleanup |
+- **Smooth from the first second.** Right after boot the Dock responds immediately, with no stutter in the first 10 seconds. App names are read on a background thread, and the Dock warms up off-screen before it appears.
+- **Fixed a freeze after restart.** All calls to the Windows taskbar now run on their own thread and can never block the interface.
+- **Three-layer startup.** The interface shell appears instantly, menus and core parts load next, everything else loads last, always leaving CPU headroom.
+- **Smart preloading.** When RAM is free, Lee Dock's own code and modules are preloaded; Launchpad loads its icons early so it opens instantly.
+- **Clock Tuning at boot.** A freshly started PC always runs at 100% with turbo; no throttling during the first 3 minutes (unless it reaches 95 °C).
+- **Small updates.** App Store downloads only the files that changed (0.1.6 → 0.1.7 is just 12 files).
+- Released together: Lee Connect 1.0.2, Launchpad 1.0.1, Lee Image Studio 0.23.2, Lee Music Studio 0.20.2, Lee Video Studio 0.20.2, Lee Docs 0.18.2, Lee Sheets 0.19.2, Lee Slides 0.19.1.
 
 ## Design notes
 
@@ -59,40 +62,336 @@ Many projects try to keep RAM usage as low as possible at all times. Lee Dock ta
 
 Free RAM that sits unused does not make a PC faster. Lee Dock uses it to make the things you do every day feel instant.
 
-## The Lee app suite
+## Tour
 
-| App | What it does |
+Each app has two screenshots: the app on its own, and the full desktop with the app's menus in the top bar.
+
+### The desktop
+
+#### Desktop overview
+
+Lee Dock replaces the Windows 11 shell: a top bar with the current app's menus, a Dock at the bottom, and desktop widgets (flip clock + weather, calendar, CPU/RAM, desktop stacks). The frosted glass is native Windows DWM blur, so it stays light even on machines with integrated graphics only.
+
+<p align="center"><img src="screenshots/01-desktop.jpg" alt="Desktop overview on the desktop" width="100%"></p>
+
+#### Top bar
+
+Your Lee account avatar on the left, the active app's menus, network speed, CPU / iGPU / GPU load with temperatures, weather, sound, Bluetooth, battery, Wi-Fi, Control Center and the clock. When a window touches the bar, the bar takes on that window's title-bar colour.
+
+<p align="center"><img src="screenshots/03-top-bar.png" alt="Top bar" width="100%"></p>
+
+#### Dock
+
+Pinned apps, running-app indicators, quick right-click menus and a trash can with full/empty states. Several Dock styles and icon packs are available (Windows, Lee Tahoe, G27, Aurora).
+
+<p align="center"><img src="screenshots/02-dock.png" alt="Dock" width="100%"></p>
+
+#### Dock with music playing
+
+When music or video is playing (YouTube, for example), the Dock shows a live audio visualiser.
+
+<p align="center"><img src="screenshots/04-dock-music.png" alt="Dock with music playing" width="100%"></p>
+
+#### Avatar menu
+
+Click the avatar for your leedock.net account, bug reports & feedback, Lee Dock Settings and Task Manager, Sleep / Restart / Shut Down / Lock Screen, and About This PC.
+
+<p align="center"><img src="screenshots/09-avatar-menu.png" alt="Avatar menu" width="90%"></p>
+
+<p align="center"><img src="screenshots/09-avatar-menu-desktop.jpg" alt="Avatar menu on the desktop" width="100%"></p>
+
+#### Control Center
+
+Wi-Fi, Bluetooth (with a device list), Silent, GAME MODE, Screen recording, Night light, plus brightness and volume sliders. Click anywhere outside to close it.
+
+<p align="center"><img src="screenshots/10-control-center.png" alt="Control Center" width="90%"></p>
+
+<p align="center"><img src="screenshots/10-control-center-desktop.jpg" alt="Control Center on the desktop" width="100%"></p>
+
+#### Launchpad
+
+Opened with the Windows key: your most-used apps sit on top and everything else is grouped automatically (Social, Creativity, Productivity…). Icons are preloaded, so it appears instantly.
+
+<p align="center"><img src="screenshots/11-launchpad.png" alt="Launchpad" width="90%"></p>
+
+<p align="center"><img src="screenshots/11-launchpad-desktop.jpg" alt="Launchpad on the desktop" width="100%"></p>
+
+### Lee Finder
+
+#### Lee Finder
+
+A Rust file manager inspired by Finder: frosted sidebar, pill-shaped toolbar buttons, grid and list views, and Google Drive right in the sidebar.
+
+<p align="center"><img src="screenshots/06-finder.png" alt="Lee Finder" width="90%"></p>
+
+<p align="center"><img src="screenshots/06-finder-desktop.jpg" alt="Lee Finder on the desktop" width="100%"></p>
+
+#### Applications
+
+Every installed app, grouped by category, with quick filters along the top.
+
+<p align="center"><img src="screenshots/07-finder-applications.png" alt="Applications" width="90%"></p>
+
+#### This PC
+
+Total, free and reclaimable space; a colour bar per drive by file type; quick access, recently opened files, and storage analysis of the largest files and folders.
+
+<p align="center"><img src="screenshots/08-finder-this-pc.png" alt="This PC" width="90%"></p>
+
+### Settings
+
+#### Settings – Appearance
+
+Lee Dock's own Settings, styled after System Settings and able to replace most of Windows Settings. Appearance brings together light/dark mode, accent colour, wallpaper, widgets, Dock, icon packs, menu bar and windows.
+
+<p align="center"><img src="screenshots/30-settings-appearance.png" alt="Settings – Appearance" width="90%"></p>
+
+<p align="center"><img src="screenshots/30-settings-desktop.jpg" alt="Settings – Appearance on the desktop" width="100%"></p>
+
+#### Light / Dark / Auto
+
+Pick light, dark or automatic switching.
+
+<p align="center"><img src="screenshots/30a-settings-light-dark.png" alt="Light / Dark / Auto" width="100%"></p>
+
+#### Accent colour
+
+Choose the system-wide accent colour and text highlight colour.
+
+<p align="center"><img src="screenshots/30b-settings-accent-colors.png" alt="Accent colour" width="100%"></p>
+
+#### Widgets
+
+Turn each desktop widget on or off.
+
+<p align="center"><img src="screenshots/31-settings-widgets.png" alt="Widgets" width="90%"></p>
+
+#### Weather
+
+Open-Meteo data, °C/°F, update interval and location (search by name or enter coordinates). When the weather changes, a matching weather effect plays on the desktop.
+
+<p align="center"><img src="screenshots/32-settings-weather.png" alt="Weather" width="90%"></p>
+
+#### Dock
+
+Size, magnification, position, auto-hide and Dock style, all with sliders and switches.
+
+<p align="center"><img src="screenshots/33-settings-dock.png" alt="Dock" width="90%"></p>
+
+#### Icon packs
+
+Windows, Lee Tahoe, G27 and Aurora. Icons are pre-rendered and cached, so switching is instant, and newly installed apps get a matching icon automatically.
+
+<p align="center"><img src="screenshots/34-settings-icon-packs.png" alt="Icon packs" width="90%"></p>
+
+#### Wallpaper
+
+A built-in set of high-resolution Lee wallpapers, with the Windows wallpapers on a separate tab.
+
+<p align="center"><img src="screenshots/35-settings-wallpaper.png" alt="Wallpaper" width="90%"></p>
+
+### Task Manager
+
+#### Task Manager – CPU
+
+Processes by CPU usage, temperature and clock speed; end a frozen app in one click.
+
+<p align="center"><img src="screenshots/40-task-manager-cpu.png" alt="Task Manager – CPU" width="90%"></p>
+
+<p align="center"><img src="screenshots/40-task-manager-desktop.jpg" alt="Task Manager – CPU on the desktop" width="100%"></p>
+
+#### Memory
+
+RAM use per app, plus cached and compressed memory.
+
+<p align="center"><img src="screenshots/41-task-manager-memory.png" alt="Memory" width="90%"></p>
+
+#### Performance
+
+Live graphs for CPU, integrated GPU, discrete GPU, disks and network.
+
+<p align="center"><img src="screenshots/42-task-manager-performance.png" alt="Performance" width="90%"></p>
+
+#### Clock Tuning
+
+Undervolt-style throttling for the CPU and discrete GPU on laptops that run hot, similar to ThrottleStop but working on any machine. Auto mode steps down at 75/80/90/100 °C, and the machine always runs at 100% for the first 3 minutes after boot.
+
+<p align="center"><img src="screenshots/43-task-manager-clock-tuning.png" alt="Clock Tuning" width="90%"></p>
+
+### Lee Connect
+
+#### Lee Connect – Second screen
+
+Turn an Android phone or tablet into a real second monitor over Wi-Fi (virtual display driver included); quality scales up automatically on a good network.
+
+<p align="center"><img src="screenshots/50-connect-second-screen.png" alt="Lee Connect – Second screen" width="90%"></p>
+
+<p align="center"><img src="screenshots/50-connect-desktop.jpg" alt="Lee Connect – Second screen on the desktop" width="100%"></p>
+
+#### Lee Glide
+
+Share one mouse and keyboard across several PCs on the same Wi-Fi. Hold Ctrl + middle mouse button to open the machine wheel, and copy files between machines.
+
+<p align="center"><img src="screenshots/51-connect-lee-glide.png" alt="Lee Glide" width="90%"></p>
+
+#### Shared folder
+
+A folder kept in sync between your PCs and phone; sync speed adapts to how busy the CPU is.
+
+<p align="center"><img src="screenshots/52-connect-shared-folder.png" alt="Shared folder" width="90%"></p>
+
+#### Remote desktop
+
+Control your other Lee Dock machines over the Internet, with a Cloudflare relay when a direct connection isn't possible.
+
+<p align="center"><img src="screenshots/53-connect-remote-desktop.jpg" alt="Remote desktop on the desktop" width="100%"></p>
+
+### About This PC
+
+#### About This PC
+
+Computer name, processor, graphics, memory, storage, Windows build and Lee Dock version in one tidy window.
+
+<p align="center"><img src="screenshots/60-about-this-pc.png" alt="About This PC" width="90%"></p>
+
+<p align="center"><img src="screenshots/60-about-this-pc-desktop.jpg" alt="About This PC on the desktop" width="100%"></p>
+
+### Apps
+
+#### App Store
+
+Install and update every Lee app and community apps. Updates always ask first and download only what changed; apps are registered with Windows like any other app.
+
+<p align="center"><img src="screenshots/14-app-store.png" alt="App Store" width="90%"></p>
+
+<p align="center"><img src="screenshots/14-app-store-desktop.jpg" alt="App Store on the desktop" width="100%"></p>
+
+#### Lee Browser 2.0
+
+A lightweight browser rebuilt in Rust on WebView2: tabs share one row with the address bar, built-in YouTube ad blocking, no background services.
+
+<p align="center"><img src="screenshots/12-lee-browser.png" alt="Lee Browser 2.0" width="90%"></p>
+
+<p align="center"><img src="screenshots/12-lee-browser-desktop.jpg" alt="Lee Browser 2.0 on the desktop" width="100%"></p>
+
+#### Lee Browser toolbar
+
+Everything in one row: window buttons, menu, Back | Forward, tabs, address bar and tools.
+
+<p align="center"><img src="screenshots/12b-lee-browser-toolbar.png" alt="Lee Browser toolbar" width="100%"></p>
+
+#### Lee Photo
+
+Your photos and videos by date, album, people and places; fast to open and smooth to scroll.
+
+<p align="center"><img src="screenshots/20-lee-photo.png" alt="Lee Photo" width="90%"></p>
+
+<p align="center"><img src="screenshots/20-lee-photo-desktop.jpg" alt="Lee Photo on the desktop" width="100%"></p>
+
+#### Lee Image Studio
+
+Layer-based photo editing and design, with quick access to recent projects.
+
+<p align="center"><img src="screenshots/21-lee-image-studio.png" alt="Lee Image Studio" width="90%"></p>
+
+<p align="center"><img src="screenshots/21-lee-image-studio-desktop.jpg" alt="Lee Image Studio on the desktop" width="100%"></p>
+
+#### Lee Music Studio
+
+A music workstation (DAW) with multiple tracks, instruments and effects.
+
+<p align="center"><img src="screenshots/22-lee-music-studio.png" alt="Lee Music Studio" width="90%"></p>
+
+<p align="center"><img src="screenshots/22-lee-music-studio-desktop.jpg" alt="Lee Music Studio on the desktop" width="100%"></p>
+
+#### Lee Video Studio
+
+Video editing with a multi-track timeline, effects, titles and export.
+
+<p align="center"><img src="screenshots/23-lee-video-studio.png" alt="Lee Video Studio" width="90%"></p>
+
+<p align="center"><img src="screenshots/23-lee-video-studio-desktop.jpg" alt="Lee Video Studio on the desktop" width="100%"></p>
+
+#### Lee Docs
+
+A word processor that opens and saves Word files, with ready-made templates.
+
+<p align="center"><img src="screenshots/24-lee-docs.png" alt="Lee Docs" width="90%"></p>
+
+<p align="center"><img src="screenshots/24-lee-docs-desktop.jpg" alt="Lee Docs on the desktop" width="100%"></p>
+
+#### Lee Sheets
+
+Spreadsheets with formulas and formatting; opens and saves Excel files.
+
+<p align="center"><img src="screenshots/25-lee-sheets.png" alt="Lee Sheets" width="90%"></p>
+
+<p align="center"><img src="screenshots/25-lee-sheets-desktop.jpg" alt="Lee Sheets on the desktop" width="100%"></p>
+
+#### Lee Slides
+
+Presentations from templates; opens and saves PowerPoint files.
+
+<p align="center"><img src="screenshots/26-lee-slides.png" alt="Lee Slides" width="90%"></p>
+
+<p align="center"><img src="screenshots/26-lee-slides-desktop.jpg" alt="Lee Slides on the desktop" width="100%"></p>
+
+#### Lee Facebook
+
+Facebook in its own window with multiple accounts and Pages, plus an AI panel for planning posts. Lee TikTok and Lee YouTube work the same way.
+
+<p align="center"><img src="screenshots/27-lee-facebook.png" alt="Lee Facebook" width="90%"></p>
+
+<p align="center"><img src="screenshots/27-lee-facebook-desktop.jpg" alt="Lee Facebook on the desktop" width="100%"></p>
+
+#### Lee App Toolkit (Beta)
+
+Chat with AI (Claude / ChatGPT / Gemini with your own API key) to create Lee Dock-standard apps and build exe/apk/deb right inside the app.
+
+<p align="center"><img src="screenshots/70-toolkit.png" alt="Lee App Toolkit (Beta)" width="90%"></p>
+
+<p align="center"><img src="screenshots/70-toolkit-desktop.jpg" alt="Lee App Toolkit (Beta) on the desktop" width="100%"></p>
+
+#### Toolkit – New project
+
+Pick the app type: Tauri 2, Rust + egui or .NET (WPF), with the pros and cons of each explained.
+
+<p align="center"><img src="screenshots/71-toolkit-new-project.png" alt="Toolkit – New project" width="90%"></p>
+
+#### Toolkit – GitHub & Publish
+
+Push your source to GitHub, publish a zip release and submit the app to the leedock.net App Store.
+
+<p align="center"><img src="screenshots/72-toolkit-github.png" alt="Toolkit – GitHub & Publish" width="90%"></p>
+
+## Editions
+
+| Edition | What's included |
 |---|---|
-| **Lee Finder** | A Finder-style file manager (can replace File Explorer) |
-| **Lee Browser** | An ultra-light WebView2 browser with a Safari-style UI, ad blocking and web apps |
-| **Lee Media** | A borderless video, music and photo viewer that opens fast |
-| **Lee Photo Studio** | Photo editing and library |
-| **Lee Video Studio** | Video editing |
-| **Lee Music Studio** | Music production |
-| **Lee Docs · Lee Sheets · Lee Slides** | Documents, spreadsheets and presentations |
-| **Lee App Toolkit** | Chat with AI to build Lee Dock-style apps (bring your own AI API key) |
+| **Lee Dock Full** | Lee Dock + every Lee app |
+| **Lee Dock Lite** | Lee Dock + the core apps: Lee Finder, Lee Browser, Lee Photo, App Store |
+
+Both editions are free. Other apps can be installed and updated at any time from the App Store.
 
 ## Download and install
 
-1. Go to **[Releases](https://github.com/Lee-Dock/Lee-Dock/releases/latest)**.
-2. Download one of the two builds:
-   - **Full installer** (`Lee Dock Setup.exe`): checks for WebView2 and installs it automatically if missing. Recommended.
-   - **Portable** (`.zip`): extract to a permanent folder and run `Lee Dock.exe`.
-3. No .NET runtime required. User data lives in `%LOCALAPPDATA%\LEE\`, so updating never loses your settings.
+1. Go to **[leedock.net](https://leedock.net)** and choose **Full** or **Lite**.
+2. Extract the `.zip` and run the installer inside.
+3. Apps are installed and updated through the built-in **App Store**. Updates always ask first and download only what changed.
 
-**Requirements:** Windows 10 version 2004 or later; Windows 11 x64 recommended.
+**Requirements:** Windows 10 version 2004 or later; Windows 11 x64 recommended. Runs smoothly on integrated graphics.
 
-> Windows SmartScreen may show a warning because the software is new and has few downloads yet. Only download Lee Dock from this Releases page or from [leedock.net](https://leedock.net), and verify the SHA-256 checksums listed in each release.
+> Windows SmartScreen may show a warning because the software is new. Only download Lee Dock from [leedock.net](https://leedock.net).
 
 ## Bug reports and feedback
 
-- Bugs: [open a new issue](https://github.com/Lee-Dock/Lee-Dock/issues/new/choose) using the **Bug report** template.
-- Ideas: use the **Feature request** template.
+- In any Lee app: click your avatar, then **Bug reports & feedback**.
+- On GitHub: [open a new issue](https://github.com/Lee-Dock/Lee-Dock/issues/new/choose) using the **Bug report** or **Feature request** template.
 - Security vulnerabilities: please do **not** post them publicly, see [SECURITY.md](SECURITY.md).
 
 ## Privacy
 
-Lee Dock runs entirely on your PC. It collects no personal data and shows no ads. Lee App Toolkit only sends your chat messages to the AI provider you choose, using your own API key.
+Lee Dock runs on your PC. It shows no ads and sells no data. Lee App Toolkit only sends your chat messages to the AI provider you choose, using your own API key.
 
 ## License
 
