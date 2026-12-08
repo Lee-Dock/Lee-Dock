@@ -96,7 +96,7 @@ When music or video is playing (YouTube, for example), the Dock shows a live aud
 
 Click the avatar for your leedock.net account, bug reports & feedback, Lee Dock Settings and Task Manager, Sleep / Restart / Shut Down / Lock Screen, and About This PC.
 
-<p align="center"><img src="screenshots/09-avatar-menu.png" alt="Avatar menu" width="90%"></p>
+<p align="center"><img src="screenshots/09-avatar-menu.png" alt="Avatar menu" width="45%"></p>
 
 <p align="center"><img src="screenshots/09-avatar-menu-desktop.jpg" alt="Avatar menu on the desktop" width="100%"></p>
 
@@ -104,7 +104,7 @@ Click the avatar for your leedock.net account, bug reports & feedback, Lee Dock 
 
 Wi-Fi, Bluetooth (with a device list), Silent, GAME MODE, Screen recording, Night light, plus brightness and volume sliders. Click anywhere outside to close it.
 
-<p align="center"><img src="screenshots/10-control-center.png" alt="Control Center" width="90%"></p>
+<p align="center"><img src="screenshots/10-control-center.png" alt="Control Center" width="45%"></p>
 
 <p align="center"><img src="screenshots/10-control-center-desktop.jpg" alt="Control Center on the desktop" width="100%"></p>
 
@@ -338,11 +338,101 @@ Presentations from templates; opens and saves PowerPoint files.
 
 #### Lee Facebook
 
-Facebook in its own window with multiple accounts and Pages, plus an AI panel for planning posts. Lee TikTok and Lee YouTube work the same way.
+Facebook in its own window with multiple accounts and Pages, plus an AI panel for planning posts.
 
 <p align="center"><img src="screenshots/27-lee-facebook.png" alt="Lee Facebook" width="90%"></p>
 
 <p align="center"><img src="screenshots/27-lee-facebook-desktop.jpg" alt="Lee Facebook on the desktop" width="100%"></p>
+
+#### Lee TikTok
+
+TikTok in an iPad-style frame: videos fill the whole window with rounded corners, and you can stay signed in to several accounts. It shares one web engine with the other Lee apps, so it stays light and pauses itself when minimised.
+
+<p align="center"><img src="screenshots/28-lee-tiktok.png" alt="Lee TikTok" width="90%"></p>
+
+<p align="center"><img src="screenshots/28-lee-tiktok-desktop.jpg" alt="Lee TikTok on the desktop" width="100%"></p>
+
+#### Phone layout
+
+Drag the window narrow and the app switches to a vertical, iPhone-style layout you can keep beside your work.
+
+<p align="center"><img src="screenshots/28i-tiktok-phone.png" alt="Phone layout" width="32%"></p>
+
+<p align="center"><img src="screenshots/28i-tiktok-phone-desktop.jpg" alt="Phone layout on the desktop" width="100%"></p>
+
+#### Top bar (on hover)
+
+Move the pointer to the top edge for the window buttons, Back | Forward, LIVE, the Explore / Following / For You tabs, search and your avatar. It hides again 2 seconds after the pointer leaves.
+
+<p align="center"><img src="screenshots/28b-tiktok-top-bar.png" alt="Top bar (on hover)" width="100%"></p>
+
+#### Bottom bar (on hover)
+
+Move the pointer to the bottom edge for Home, Friends, Create, Inbox and Profile, just like the TikTok phone app.
+
+<p align="center"><img src="screenshots/28c-tiktok-bottom-bar.png" alt="Bottom bar (on hover)" width="100%"></p>
+
+#### Comments
+
+Comments open right beside the video, so you can read and reply while it keeps playing.
+
+<p align="center"><img src="screenshots/28d-tiktok-comments.png" alt="Comments" width="90%"></p>
+
+#### Download videos
+
+Right-click a video for playback speed, auto-scroll, floating player, captions and Download video. Download progress shows on the Dock's Downloads button.
+
+<p align="center"><img src="screenshots/28h-tiktok-download-menu.png" alt="Download videos" width="45%"></p>
+
+#### Menus in the top bar
+
+Account: switch between and manage several TikTok accounts. View: For You, Following, Explore, LIVE and search. Go: Back / Forward, Home, Friends, Inbox, Profile and Create.
+
+<p align="center"><img src="screenshots/28e-tiktok-menu-account.png" alt="Menus in the top bar" width="45%"></p>
+
+<p align="center"><img src="screenshots/28f-tiktok-menu-view.png" alt="Menus in the top bar" width="45%"></p>
+
+<p align="center"><img src="screenshots/28g-tiktok-menu-go.png" alt="Menus in the top bar" width="45%"></p>
+
+#### Lee YouTube
+
+YouTube in its own frame: the app's title bar merges with YouTube's own bar on frosted glass, and the video grid scrolls underneath it. Built-in ad blocking, multiple accounts and channels, and light/dark mode that follows Lee Dock.
+
+<p align="center"><img src="screenshots/29-lee-youtube.png" alt="Lee YouTube" width="90%"></p>
+
+<p align="center"><img src="screenshots/29-lee-youtube-desktop.jpg" alt="Lee YouTube on the desktop" width="100%"></p>
+
+#### Lee YouTube top bar
+
+Window buttons, menu, logo, Back | Forward, search, Download, AI, Create, notifications and your YouTube avatar. As the window narrows, buttons fold away but search always stays; any empty spot on the bar drags the window.
+
+<p align="center"><img src="screenshots/29b-youtube-top-bar.png" alt="Lee YouTube top bar" width="100%"></p>
+
+#### Ad blocking
+
+Turn ad blocking on or off per account from the Settings menu. It uses the same ad-blocking module as Lee Browser (requires Lee Dock).
+
+<p align="center"><img src="screenshots/29g-youtube-menu-settings.png" alt="Ad blocking" width="45%"></p>
+
+#### Download video or MP3
+
+Press Download while watching: pick MP4 video at any resolution up to the best available, or audio-only MP3 with a quality setting. Files go to Downloads and progress shows on the Dock's Downloads button. DRM-protected videos can't be downloaded.
+
+<p align="center"><img src="screenshots/29c-youtube-download.png" alt="Download video or MP3" width="90%"></p>
+
+#### AI channel manager
+
+An AI panel on the right (Claude by default, with your own key set in Lee Dock): read Analytics, plan strategy and scripts, optimise SEO titles / descriptions / tags, schedule publishing and reply to comments. Changes wait in an Approval queue, or can be applied automatically through the official YouTube Data API; a Notebook keeps your rules and plans.
+
+<p align="center"><img src="screenshots/29d-youtube-ai.png" alt="AI channel manager" width="90%"></p>
+
+#### Menus in the top bar
+
+View: Home, Shorts, Subscriptions, You, History, YouTube Studio and Download this video. Account: About Lee YouTube, plus switching and managing several YouTube accounts.
+
+<p align="center"><img src="screenshots/29e-youtube-menu-view.png" alt="Menus in the top bar" width="45%"></p>
+
+<p align="center"><img src="screenshots/29f-youtube-menu-account.png" alt="Menus in the top bar" width="45%"></p>
 
 #### Lee App Toolkit (Beta)
 
