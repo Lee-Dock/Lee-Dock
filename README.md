@@ -11,7 +11,7 @@
 
 <p align="center">
   <a href="https://leedock.net"><img alt="Download" src="https://img.shields.io/badge/Download-leedock.net-2b5be0"></a>
-  <img alt="Version" src="https://img.shields.io/badge/version-0.1.7-555">
+  <img alt="Version" src="https://img.shields.io/badge/version-0.1.12-555">
   <img alt="Windows" src="https://img.shields.io/badge/Windows-10%202004%2B%20%7C%2011-0078D4">
   <img alt="x64" src="https://img.shields.io/badge/arch-x64-555">
   <img alt="Free" src="https://img.shields.io/badge/price-free-2ea043">
@@ -31,15 +31,40 @@ Lee Dock is **inspired by macOS, but it has its own design language**. It is not
 
 Everything is written in **Rust + the Windows API**, with no Electron. Every app shows its interface the moment you click it and loads the rest in the background (a three-layer startup), so the whole system feels fast and smooth. The interface is available in 9 languages: English, Chinese, Hindi, Russian, Portuguese, Japanese, German, Indonesian and Vietnamese.
 
-## What's new in 0.1.7
+## What's new
 
-- **Smooth from the first second.** Right after boot the Dock responds immediately, with no stutter in the first 10 seconds. App names are read on a background thread, and the Dock warms up off-screen before it appears.
-- **Fixed a freeze after restart.** All calls to the Windows taskbar now run on their own thread and can never block the interface.
-- **Three-layer startup.** The interface shell appears instantly, menus and core parts load next, everything else loads last, always leaving CPU headroom.
-- **Smart preloading.** When RAM is free, Lee Dock's own code and modules are preloaded; Launchpad loads its icons early so it opens instantly.
-- **Clock Tuning at boot.** A freshly started PC always runs at 100% with turbo; no throttling during the first 3 minutes (unless it reaches 95 °C).
-- **Small updates.** App Store downloads only the files that changed (0.1.6 → 0.1.7 is just 12 files).
-- Released together: Lee Connect 1.0.2, Launchpad 1.0.1, Lee Image Studio 0.23.2, Lee Music Studio 0.20.2, Lee Video Studio 0.20.2, Lee Docs 0.18.2, Lee Sheets 0.19.2, Lee Slides 0.19.1.
+### Lee Dock 0.1.12 · Lee Connect 1.0.7 · Lee Connect for Android 0.3.4 (December 17, 2026)
+
+- **New: Phone apps on your PC.** Lee Connect opens the apps of your Android phone as separate windows on your PC over Wi-Fi. They are proper Lee windows (rounded corners, buttons on the left, the same double-click behaviour as every app); resize a window and the app re-lays itself out. Sound comes through the PC, and the app list shows each app's real icon.
+- **Your phone stays a normal phone.** The apps run on their own virtual display on the phone, which stays awake only while you use it. The phone itself can sleep, the power button turns the screen on instantly, and incoming calls ring and light up the screen as usual.
+- **Close the window, close the app.** Closing a phone-app window on the PC also closes that app on the phone, so nothing keeps running in the background.
+- **Mouse and keyboard:** left click = tap and drag, scroll wheel = scroll, right click = Back, middle click = Home. Typing (including Vietnamese via UniKey) goes straight into the app.
+- **Lee Connect for Android 0.3.4:** the *Phone apps on computer* card turns Wireless debugging on only when it is needed and puts everything back exactly as it was when you disconnect. Pair once in Lee Connect on the PC and you never have to open Developer options again.
+
+### Lee Dock 0.1.11 (December 15, 2026)
+
+- **Lee Finder 1.3.0 runs in its own process.** If Finder gets stuck on a sleeping or network drive, the Dock and the top bar keep working, and reopening Finder right after closing it is almost instant.
+- Fixed Lee Finder sometimes not opening from the Dock after the "show desktop" hot corner or Win+D / Win+M.
+- Lee Dock no longer stutters while Lee Connect is syncing the shared folder or reading display information.
+- **Lee YouTube 0.2.1 (PC):** receives videos sent from another device on the same Lee account and Wi-Fi, and opens them at the right second in full screen.
+- **Lee Connect for Android 0.3.3:** control a TV running Lee TV (touchpad with a scroll strip, text box), keep the TV connection alive, and install the latest Lee TV over Wi-Fi.
+
+### Lee Dock 0.1.10 (December 13, 2026)
+
+- Lee Docs, Lee Sheets and Lee Slides appear in *Open with* and in Windows default apps: choose them once and Word, Excel, PowerPoint, OpenDocument, CSV and Markdown files open in the Lee apps.
+- Settings ▸ Default apps now includes Lee Docs, Lee Sheets and Lee Slides.
+
+### Lee Dock 0.1.8 – 0.1.9 (December 13, 2026)
+
+- **Lee Finder 1.2:** drag a file over a drive or a sidebar item and that folder opens by itself; drop to copy (Shift to move) with a progress ring right on the new item instead of a copy dialog. Icons grow when a folder has only a few items and shrink when it has many.
+- **Lee Connect:** fixed Lee Finder stuttering while the shared folder was syncing (Lee Connect now steps aside when the PC is busy and skips build folders), and fixed the phone not finding some PCs on the same Wi-Fi.
+- **App Store:** finds Lee Media in the right folder so it updates correctly, and buttons switch to *Open* right after an update.
+
+### App updates
+
+- **Lee Browser 2.1:** its own Settings page; ask where to save each download or use a default folder; downloads split into 8 parts that keep running in the background, survive tab switches and resume after a network drop. 2.1.3 hides the mouse cursor properly in web 3D games.
+- **Lee Media 0.3.3:** fixed black video, square corners on the top edge, and the window seeming to freeze after opening an image.
+- **Lee YouTube 0.2:** a Download button on the top bar (the AI channel manager moved to the top-bar menu) and a compact frosted search box.
 
 ## Design notes
 
@@ -246,6 +271,10 @@ Control your other Lee Dock machines over the Internet, with a Cloudflare relay 
 
 <p align="center"><img src="screenshots/53-connect-remote-desktop.jpg" alt="Remote desktop on the desktop" width="100%"></p>
 
+#### Phone apps
+
+Open any app from your Android phone in its own window on the PC, over Wi-Fi. Each app runs on a private virtual display on the phone, so the phone itself keeps working normally: it can sleep, take calls and be used as usual. Windows follow the Lee Dock design, resize freely, play the phone's sound on the PC and close the app on the phone when you close them. Requires Lee Connect for Android 0.3.4 or later (download at [leedock.net](https://leedock.net)); pair once, then switch it on from the phone with one tap.
+
 ### About This PC
 
 #### About This PC
@@ -404,7 +433,7 @@ YouTube in its own frame: the app's title bar merges with YouTube's own bar on f
 
 #### Lee YouTube top bar
 
-Window buttons, menu, logo, Back | Forward, search, Download, AI, Create, notifications and your YouTube avatar. As the window narrows, buttons fold away but search always stays; any empty spot on the bar drags the window.
+Window buttons, menu, logo, Back | Forward, a compact frosted search box (a magnifier when the window is narrow), Download, Create, notifications and your YouTube avatar. As the window narrows, buttons fold away but search always stays; any empty spot on the bar drags the window.
 
 <p align="center"><img src="screenshots/29b-youtube-top-bar.png" alt="Lee YouTube top bar" width="100%"></p>
 
@@ -422,7 +451,7 @@ Press Download while watching: pick MP4 video at any resolution up to the best a
 
 #### AI channel manager
 
-An AI panel on the right (Claude by default, with your own key set in Lee Dock): read Analytics, plan strategy and scripts, optimise SEO titles / descriptions / tags, schedule publishing and reply to comments. Changes wait in an Approval queue, or can be applied automatically through the official YouTube Data API; a Notebook keeps your rules and plans.
+Opened from the top-bar menu: an AI panel on the right (Claude by default, with your own key set in Lee Dock): read Analytics, plan strategy and scripts, optimise SEO titles / descriptions / tags, schedule publishing and reply to comments. Changes wait in an Approval queue, or can be applied automatically through the official YouTube Data API; a Notebook keeps your rules and plans.
 
 <p align="center"><img src="screenshots/29d-youtube-ai.png" alt="AI channel manager" width="90%"></p>
 
